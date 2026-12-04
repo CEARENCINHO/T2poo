@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGA - Sistema de Gestão Acadêmica</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>SGA - Sistema de Gestão Acadêmica</h1>
+        <!-- Menu principal (mesmo "Menu mínimo" do roteiro) -->
+        <nav id="menu">
+            <button data-aba="cadastros">1. Cadastros</button>
+            <button data-aba="matricular">2. Matricular aluno</button>
+            <button data-aba="notas">3. Lançar notas / exame</button>
+            <button data-aba="relatorios">4. Relatórios</button>
+        </nav>
+    </header>
+
+    <!-- Mensagens de sucesso / erro -->
+    <div id="mensagem"></div>
+
+    <main>
+        <!-- 1. CADASTROS -->
+        <section id="cadastros" class="aba">
+            <!-- Submenu: cada botão abre um cadastro -->
+            <nav id="submenu">
+                <button data-cadastro="cursos">Cursos</button>
+                <button data-cadastro="professores">Professores</button>
+                <button data-cadastro="disciplinas">Disciplinas</button>
+                <button data-cadastro="alunos">Alunos</button>
+                <button data-cadastro="turmas">Turmas</button>
+            </nav>
+            <!-- O formulário e a tabela são montados pelo app.js aqui dentro -->
+            <div id="areaCadastro"></div>
+        </section>
+
+        <!-- 2. MATRICULAR ALUNO (sp_matricular_aluno) -->
+        <section id="matricular" class="aba">
+            <h2>Matricular aluno</h2>
+            <form id="formMatricula">
+                <label>Aluno <select id="matAluno" required></select></label>
+                <label>Turma <select id="matTurma" required></select></label>
+                <button type="submit">Matricular</button>
+            </form>
+            <div id="resultadoMatricula"></div>
+        </section>
+
+        <!-- 3. LANÇAR NOTAS / EXAME (sp_lancar_notas e sp_lancar_exame) -->
+        <section id="notas" class="aba">
+            <h2>Consultar matrícula</h2>
+            <form id="formConsulta">
+                <label>Id da matrícula <input type="number" id="consultaId" min="1" required></label>
+                <button type="submit">Buscar</button>
+            </form>
+            <div id="resultadoNotas"></div>
+
+            <!-- Sem limite 0-10 aqui de propósito: quem valida a nota é o banco (CHECK - RN07) -->
+            <h2>Lançar notas</h2>
+            <form id="formNotas">
+                <label>Id da matrícula <input type="number" id="notasId" min="1" required></label>
+                <label>N1 <input type="number" id="n1" step="0.1" required></label>
+                <label>N2 <input type="number" id="n2" step="0.1" required></label>
+                <label>Faltas <input type="number" id="faltas" value="0" required></label>
+                <button type="submit">Lançar notas</button>
+            </form>
+
+            <h2>Lançar exame</h2>
+            <form id="formExame">
+                <label>Id da matrícula <input type="number" id="exameId" min="1" required></label>
+                <label>Nota do exame <input type="number" id="notaExame" step="0.1" required></label>
+                <button type="submit">Lançar exame</button>
+            </form>
+        </section>
+
+        <!-- 4. RELATÓRIOS (views + sp_historico_aluno) -->
+        <section id="relatorios" class="aba">
+            <h2>Relatórios de turmas</h2>
+            <button id="btnLotacao">Lotação das turmas</button>
+            <button id="btnDesempenho">Desempenho das turmas</button>
+
+            <h2>Relatórios do aluno</h2>
+            <form id="formAluno">
+                <label>Aluno <select id="relAluno" required></select></label>
+                <button type="button" id="btnBoletim">Boletim</button>
+                <button type="button" id="btnHistorico">Histórico</button>
+            </form>
+            <div id="resultadoRelatorio"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

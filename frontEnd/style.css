@@ -1,0 +1,145 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+    color: #222;
+}
+
+header {
+    background: #1f4e79;
+    color: white;
+    padding: 10px 20px;
+}
+
+header h1 {
+    margin: 0 0 10px 0;
+    font-size: 22px;
+}
+
+nav button {
+    background: #2e75b6;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    margin: 2px;
+    cursor: pointer;
+}
+
+nav button.ativa {
+    background: white;
+    color: #1f4e79;
+    font-weight: bold;
+}
+
+main {
+    padding: 20px;
+}
+
+/* Só a aba ativa aparece */
+.aba {
+    display: none;
+}
+
+.aba.ativa {
+    display: block;
+}
+
+h2 {
+    border-bottom: 2px solid #1f4e79;
+    padding-bottom: 4px;
+    margin-top: 28px;
+}
+
+form {
+    background: white;
+    padding: 12px;
+    border: 1px solid #ccc;
+    margin-bottom: 12px;
+}
+
+label {
+    display: inline-block;
+    margin: 4px 12px 4px 0;
+}
+
+input, select {
+    padding: 4px;
+    margin-left: 4px;
+}
+
+button {
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background: white;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 6px 8px;
+    text-align: left;
+}
+
+th {
+    background: #ddebf7;
+}
+
+td button {
+    padding: 3px 8px;
+    margin-right: 4px;
+}
+
+/* Submenu dos cadastros */
+#submenu {
+    margin-bottom: 10px;
+}
+
+#submenu button {
+    background: #ddebf7;
+    border: 1px solid #2e75b6;
+    color: #1f4e79;
+    padding: 6px 14px;
+}
+
+#submenu button.ativa {
+    background: #2e75b6;
+    color: white;
+    font-weight: bold;
+}
+
+/* Cores da situação (Aprovado / Em exame / Reprovado) */
+td.sit-aprovado {
+    background: #d4edda;
+    font-weight: bold;
+}
+
+td.sit-exame {
+    background: #fff3cd;
+    font-weight: bold;
+}
+
+td.sit-reprovado {
+    background: #f8d7da;
+    font-weight: bold;
+}
+
+#mensagem {
+    margin: 10px 20px 0 20px;
+}
+
+.sucesso {
+    background: #d4edda;
+    border: 1px solid #28a745;
+    padding: 10px;
+}
+
+.erro {
+    background: #f8d7da;
+    border: 1px solid #dc3545;
+    padding: 10px;
+}
